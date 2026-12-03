@@ -1,10 +1,24 @@
-{% assign timestamp = "now" | date: "%s" | plus: 0 %}
+{% assign ts = "now" | date: "%s" | plus: 0 %}
+{% assign day = "now" | date: "%j" | plus: 0 %}
+{% assign hour = "now" | date: "%H" | plus: 0 %}
+{% assign h1 = ts | modulo: 997 | times: 31 %}
+{% assign h2 = day | times: 17 %}
+{% assign h3 = hour | times: 13 %}
+{% assign seed = h1 | plus: h2 | plus: h3 %}
+
+{% assign family_filter = trmnl.plugin_settings.custom_fields_values.family_friendly | default: 'true' %}
 {% if rules.size > 0 %}
-  {% assign index = timestamp | modulo: rules.size %}
-  {% assign item = rules[index] %}
+  {% if family_filter == 'true' or family_filter == true %}
+    {% assign active_rules = rules | where: "family_friendly", true %}
+    {% if active_rules.size == 0 %}{% assign active_rules = rules %}{% endif %}
+  {% else %}
+    {% assign active_rules = rules %}
+  {% endif %}
+  {% assign index = seed | modulo: active_rules.size %}
+  {% assign item = active_rules[index] %}
 {% else %}
-  {% comment %} Fallback preview before JSON is polled {% endcomment %}
-  {% assign item = '{"article":"Article 1","text":"Bros before ho’s."}' | parse_json %}
+  {% comment %} Family-friendly fallback preview before JSON is polled {% endcomment %}
+  {% assign item = '{"article":"Article 5","text":"Whether he cares about sports or not, a Bro cares about sports."}' | parse_json %}
 {% endif %}
 
 {% capture suit_icon %}
@@ -25,41 +39,43 @@
 {% endcapture %}
 
 <style>
-  .bro-wrap {
-    display: flex;
-    height: 100%;
-    width: 100%;
-    padding: 12px 16px;
-    box-sizing: border-box;
-    align-items: center;
-    gap: 20px;
-  }
   .bro-badge {
     flex-shrink: 0;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     border: 2px solid #000;
     border-radius: 8px;
-    padding: 10px;
+    padding: 8px;
     background: #fff;
   }
-  .bro-article-pill {
-    display: inline-block;
-    background: #000;
-    color: #fff;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 4px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
+  .bro-badge--full {
+    width: 115px;
+    height: 145px;
   }
-  .bro-text-area {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  .bro-badge--md {
+    width: 85px;
+    height: 105px;
+    padding: 6px;
+  }
+  .bro-badge--sm {
+    width: 75px;
+    height: 95px;
+    padding: 6px;
+  }
+  @media (min-width: 1000px) {
+    .bro-badge--full {
+      width: 170px;
+      height: 215px;
+      padding: 12px;
+    }
+    .bro-badge--md {
+      width: 115px;
+      height: 145px;
+    }
+    .bro-badge--sm {
+      width: 100px;
+      height: 125px;
+    }
   }
 </style>
