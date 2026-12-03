@@ -6,10 +6,10 @@ A custom [TRMNL](https://usetrmnl.com/) Private Plugin that displays articles fr
 
 ## ✨ Features
 
-- **Zero Backend Required:** Uses TRMNL's **Polling** strategy against a static JSON file (`data/bro_code.json`) with Liquid timestamp-based selection and a built-in fallback.
-- **Crisp Vector Art:** Includes an inline SVG Suit & Tie emblem in `src/shared.liquid`—no external image requests or muddy e-ink dithering needed.
+- **Zero Backend Required:** Uses TRMNL's **Polling** strategy against a static JSON file (`data/bro_code.json`) with a prime-mixed Liquid timestamp hash (avoiding even-modulo cycling on fixed refresh intervals) and a built-in fallback.
+- **Crisp Vector Art & Responsive Sizing:** Includes an inline SVG Suit & Tie emblem in `src/shared.liquid` that scales cleanly between **TRMNL OG** and **TRMNL X**—no external image requests or muddy e-ink dithering needed.
 - **All 4 TRMNL Layouts Supported:**
-  - `full.liquid` — Hero layout with large Suit & Tie badge and full article typography.
+  - `full.liquid` — Hero layout with responsive Suit & Tie badge, `data-clamp="5"`, and full article typography.
   - `half_horizontal.liquid` — Compact horizontal split with `data-clamp="3"`.
   - `half_vertical.liquid` — Centered vertical stack with `data-clamp="6"`.
   - `quadrant.liquid` — Space-efficient card with inline mini-icon and `data-clamp="4"`.
@@ -26,13 +26,14 @@ trmnl-bro-code/
 ├── deploy/
 │   └── .htaccess.example         # Hardened Apache/LiteSpeed config for static hosting
 ├── src/
-│   ├── shared.liquid             # Shared Liquid logic, inline SVG emblem, and CSS
+│   ├── shared.liquid             # Prime-mixed Liquid logic, inline SVG emblem, and responsive CSS
 │   ├── full.liquid               # Full screen layout
 │   ├── half_horizontal.liquid    # Half Horizontal layout
 │   ├── half_vertical.liquid      # Half Vertical layout
 │   └── quadrant.liquid           # Quadrant layout
 ├── LICENSE
-└── README.md
+├── README.md
+└── settings.yml                  # TRMNL Private Plugin / Recipe manifest
 ```
 
 ---

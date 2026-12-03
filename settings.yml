@@ -1,0 +1,17 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+polling_url: https://trmnl.example.com/bro_code.json
+polling_headers: ''
+polling_body: ''
+refresh_interval: 60
+name: The Bro Code
+custom_fields:
+- keyname: about
+  field_type: author_bio
+  name: About This Plugin
+  description: Displays articles from Barney Stinson's The Bro Code across Full, Half Horizontal, Half Vertical, and Quadrant e-ink layouts.
+  category: entertainment

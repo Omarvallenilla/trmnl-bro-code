@@ -1,6 +1,13 @@
-{% assign timestamp = "now" | date: "%s" | plus: 0 %}
+{% assign ts = "now" | date: "%s" | plus: 0 %}
+{% assign day = "now" | date: "%j" | plus: 0 %}
+{% assign hour = "now" | date: "%H" | plus: 0 %}
+{% assign h1 = ts | modulo: 997 | times: 31 %}
+{% assign h2 = day | times: 17 %}
+{% assign h3 = hour | times: 13 %}
+{% assign seed = h1 | plus: h2 | plus: h3 %}
+
 {% if rules.size > 0 %}
-  {% assign index = timestamp | modulo: rules.size %}
+  {% assign index = seed | modulo: rules.size %}
   {% assign item = rules[index] %}
 {% else %}
   {% comment %} Fallback preview before JSON is polled {% endcomment %}
@@ -44,6 +51,16 @@
     border-radius: 8px;
     padding: 10px;
     background: #fff;
+  }
+  .bro-badge--full {
+    width: 115px;
+    height: 145px;
+  }
+  @media (min-width: 1000px) {
+    .bro-badge--full {
+      width: 155px;
+      height: 195px;
+    }
   }
   .bro-article-pill {
     display: inline-block;
