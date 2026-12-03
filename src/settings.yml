@@ -32,3 +32,16 @@ custom_fields:
 name: The Bro Code
 description: The greatest book ever written
 refresh_interval: 720
+custom_fields:
+  - keyname: about
+    field_type: author_bio
+    name: About This Plugin
+    category: entertainment,humor
+    description: Displays articles from Barney Stinson's The Bro Code (How I Met Your Mother) across Full, Half Horizontal, Half Vertical, and Quadrant e-ink layouts.
+    github_url: https://github.com/Omarvallenilla/trmnl-bro-code
+    learn_more_url: https://github.com/Omarvallenilla/trmnl-bro-code
+  - keyname: family_friendly
+    field_type: boolean
+    name: Family-Friendly Filter
+    description: Skip mature articles by default so the display stays suitable for all rooms.
+    default: true
