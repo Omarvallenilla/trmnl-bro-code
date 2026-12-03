@@ -76,6 +76,12 @@ If you host `bro_code.json` on an Apache or LiteSpeed shared host (such as Hosti
 
 ---
 
+## 💡 Get TRMNL
+
+Thinking about getting a TRMNL e-ink device? Feel free to use my [TRMNL referral link](https://trmnl.com/?ref=OmarVallenilla) (disclosure: it's a Give $10, Get $10 referral—you get $10 off and I get $10 too).
+
+---
+
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
