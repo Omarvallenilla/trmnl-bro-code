@@ -15,3 +15,13 @@ custom_fields:
   name: About This Plugin
   description: Displays articles from Barney Stinson's The Bro Code across Full, Half Horizontal, Half Vertical, and Quadrant e-ink layouts.
   category: entertainment
+  github_url: https://github.com/Omarvallenilla/trmnl-bro-code
+  learn_more_url: https://github.com/Omarvallenilla/trmnl-bro-code
+- keyname: family_friendly
+  field_type: select
+  name: Family-Friendly Filter
+  description: Skip mature articles by default so the display stays suitable for all rooms.
+  default: 'true'
+  options:
+  - Family-friendly only (Recommended): 'true'
+  - Include all articles: 'false'

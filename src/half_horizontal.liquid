@@ -1,11 +1,11 @@
 <div class="layout">
-  <div class="bro-wrap" style="padding: 6px 12px; gap: 14px;">
-    <div class="bro-badge" style="width: 75px; height: 95px; padding: 6px;">
+  <div class="flex flex--row flex--center-y gap--medium w--full">
+    <div class="bro-badge bro-badge--sm">
       {{ suit_icon }}
     </div>
-    <div class="bro-text-area">
-      <div><span class="bro-article-pill label label--small">{{ item.article }}</span></div>
-      <span class="title title--small" data-clamp="3">“{{ item.text }}”</span>
+    <div class="flex flex--col flex--left grow gap--xsmall">
+      <div><span class="label label--filled label--small lg:label--large">{{ item.article }}</span></div>
+      <span class="title title--small lg:title--xlarge" data-clamp="3" data-clamp-lg="4" data-clamp-lg-portrait="7">“{{ item.text }}”</span>
     </div>
   </div>
 </div>

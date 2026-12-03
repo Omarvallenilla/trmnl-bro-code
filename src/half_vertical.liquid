@@ -1,13 +1,11 @@
 <div class="layout">
-  <div class="bro-wrap" style="flex-direction: column; text-align: center; justify-content: center; gap: 12px;">
-    <div class="bro-badge" style="width: 85px; height: 105px; padding: 6px;">
+  <div class="flex flex--col flex--center-x text--center gap--medium w--full">
+    <div class="bro-badge bro-badge--md">
       {{ suit_icon }}
     </div>
-    <div class="bro-text-area" style="align-items: center;">
-      <span class="bro-article-pill label label--small">{{ item.article }}</span>
-      <span class="title title--small" data-clamp="6">“{{ item.text }}”</span>
-      <span class="description" style="margin-top: 8px;">— Barney Stinson</span>
-    </div>
+    <div><span class="label label--filled label--small lg:label--large">{{ item.article }}</span></div>
+    <span class="title title--small lg:title--xlarge" data-clamp="6" data-clamp-lg="9">“{{ item.text }}”</span>
+    <span class="description lg:description--xlarge">— Barney Stinson</span>
   </div>
 </div>
 

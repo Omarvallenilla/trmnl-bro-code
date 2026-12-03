@@ -1,12 +1,12 @@
 <div class="layout">
-  <div class="bro-wrap">
+  <div class="flex flex--row lg:portrait:flex--col flex--center-y gap--large w--full">
     <div class="bro-badge bro-badge--full">
       {{ suit_icon }}
     </div>
-    <div class="bro-text-area">
-      <div><span class="bro-article-pill label">{{ item.article }}</span></div>
-      <span class="title title--large" data-clamp="5" style="margin-top: 6px;">“{{ item.text }}”</span>
-      <span class="description" style="margin-top: 12px;">— Barney Stinson, <em>The Bro Code</em></span>
+    <div class="flex flex--col flex--left grow gap--small">
+      <div><span class="label label--filled lg:label--large">{{ item.article }}</span></div>
+      <span class="title title--large lg:title--xxlarge" data-clamp="5">“{{ item.text }}”</span>
+      <span class="description lg:description--xlarge">— Barney Stinson, <em>The Bro Code</em></span>
     </div>
   </div>
 </div>
